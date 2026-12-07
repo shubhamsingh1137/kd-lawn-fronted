@@ -7,10 +7,18 @@ export const ProtectedRoute = () => {
   return isLoggedIn ? <Outlet /> : <Navigate to="/login" replace />;
 };
 
-// Requires admin role
+// Requires admin role (superadmin bhi allowed)
 export const AdminRoute = () => {
   const { isLoggedIn, isAdmin } = useAuth();
   if (!isLoggedIn) return <Navigate to="/login"   replace />;
   if (!isAdmin)    return <Navigate to="/"        replace />;
+  return <Outlet />;
+};
+
+// Requires superadmin role (home page control)
+export const SuperAdminRoute = () => {
+  const { isLoggedIn, isAdmin, isSuperAdmin } = useAuth();
+  if (!isLoggedIn)    return <Navigate to="/login" replace />;
+  if (!isSuperAdmin)  return <Navigate to={isAdmin ? "/admin" : "/"} replace />;
   return <Outlet />;
 };

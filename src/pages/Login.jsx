@@ -15,7 +15,9 @@ export default function Login() {
     try {
       const data = await login(form.email, form.password);
       toast.success(`Welcome back, ${data.user.name}!`);
-      navigate(data.user.role === "admin" ? "/admin" : "/dashboard");
+      navigate(
+        ["admin", "superadmin"].includes(data.user.role) ? "/admin" : "/dashboard"
+      );
     } catch (err) {
       toast.error(err.response?.data?.message || "Login failed");
     }

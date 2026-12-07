@@ -27,6 +27,7 @@ import {
 import { useNavigate } from "react-router-dom";
 
 import api from "../../services/api";
+import { useAuth } from "../../context/AuthContext";
 import Swal from "sweetalert2";
 
 const EVENT_TYPES = [
@@ -53,7 +54,6 @@ const initialForm = {
 
   contactEmail: "",
   contactAddress: "",
-
   eventType: "Wedding",
 
   eventDate: "",
@@ -66,6 +66,7 @@ const initialForm = {
   discountAmount: "0",
 
   advanceAmount: "0",
+  collectedBy: "", 
 
   specialRequests: "",
 
@@ -114,6 +115,7 @@ const getPackagePrice = (pkg) => {
 export default function WalkInBooking() {
 
   const navigate = useNavigate();
+  const { user } = useAuth();
 
   const [packages, setPackages] = useState([]);
 
@@ -359,6 +361,7 @@ const remainingAmount = payableAmount - advanceAmount;
       return "Please enter a valid total amount.";
 
     }
+    
 
 if (
   form.discountAmount === "" ||
@@ -387,6 +390,9 @@ if (
     if (advanceAmount > payableAmount) {
   return "Advance amount cannot exceed the payable amount after discount.";
 }
+if (advanceAmount > 0 && !form.collectedBy.trim()) {
+      return "Please enter who collected the advance amount.";
+    }
 
     return "";
 
@@ -450,6 +456,10 @@ if (!confirmation.isConfirmed) return;
         contactEmail: form.contactEmail.trim(),
 
         contactAddress: form.contactAddress.trim(),
+
+        createdByName: (user?.name || "Admin").trim(),
+
+        collectedBy: form.collectedBy.trim(),
 
         eventType: form.eventType,
 
@@ -620,6 +630,8 @@ await Swal.fire({
         {/* Alerts */}
 
          <form onSubmit={handleSubmit} className="space-y-6">
+
+          
 
           {/* Customer information */}
 
@@ -1206,6 +1218,21 @@ await Swal.fire({
                 />
 
               </div>
+              <div>
+  <label className={labelClass}>
+    <FaUser className="text-amber-700" />
+    Collected By {advanceAmount > 0 && "*"}
+  </label>
+  <input
+    name="collectedBy"
+    value={form.collectedBy}
+    onChange={updateField}
+    className={inputClass}
+    placeholder="Who received the advance amount?"
+    maxLength={100}
+    required={advanceAmount > 0}
+  />
+</div>
 
             </div>
 

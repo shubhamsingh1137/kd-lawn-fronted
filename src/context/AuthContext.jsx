@@ -78,7 +78,9 @@ export const AuthProvider = ({ children }) => {
     setUser(null);
   };
 
-  const isAdmin = user?.role === "admin";
+  // Super Admin ke paas admin ke saare access hote hain
+  const isSuperAdmin = user?.role === "superadmin";
+  const isAdmin = user?.role === "admin" || isSuperAdmin;
 
   const isLoggedIn = !!user;
 
@@ -88,6 +90,7 @@ export const AuthProvider = ({ children }) => {
         user,
         loading,
         isAdmin,
+        isSuperAdmin,
         isLoggedIn,
         login,
         loginWithToken,

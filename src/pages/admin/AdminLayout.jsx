@@ -40,26 +40,31 @@ const navItems = [
     to: "/admin/gallery",
     label: "Gallery",
     icon: <FaImages />,
+    superOnly: true,
   },
   {
     to: "/admin/content",
     label: "Site Content",
     icon: <FaLayerGroup />,
+    superOnly: true,
   },
   {
     to: "/admin/packages",
     label: "Packages",
     icon: <FaBoxOpen />,
+    superOnly: true,
   },
   {
     to: "/admin/testimonials",
     label: "Testimonials",
     icon: <FaQuoteLeft />,
+    superOnly: true,
   },
   {
   to: "/admin/announcements",
   label: "Announcements",
   icon: <FaBullhorn />,
+  superOnly: true,
 },
   {
   to: "/admin/walk-in-booking",
@@ -70,12 +75,16 @@ const navItems = [
     to: "/admin/users",
     label: "Users",
     icon: <FaUsers />,
+    superOnly: true,
   },
 ];
 
 export default function AdminLayout() {
-  const { logout } = useAuth();
+  const { logout, isSuperAdmin } = useAuth();
   const navigate = useNavigate();
+
+  // Home page control wale items sirf superadmin ko dikhte hain
+  const visibleNavItems = navItems.filter((item) => !item.superOnly || isSuperAdmin);
 
   const [notifications, setNotifications] = useState([]);
   const [unreadCount, setUnreadCount] = useState(0);
@@ -405,13 +414,13 @@ const greeting =
           </h1>
 
           <p className="text-gray-400 text-xs mt-1 tracking-widest uppercase">
-            Admin Panel
+            {isSuperAdmin ? "Super Admin Panel" : "Admin Panel"}
           </p>
         </div>
 
         <nav className="flex-1 px-3 py-4 space-y-1">
 
-          {navItems.map(({ to, label, icon, end }) => (
+          {visibleNavItems.map(({ to, label, icon, end }) => (
             <NavLink
               key={to}
               to={to}

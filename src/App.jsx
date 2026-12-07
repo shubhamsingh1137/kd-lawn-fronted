@@ -1,11 +1,11 @@
 import { Routes, Route, useLocation } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
-import { ProtectedRoute, AdminRoute } from "./utils/ProtectedRoute";
-
+import { ProtectedRoute, AdminRoute, SuperAdminRoute } from "./utils/ProtectedRoute";
+ 
 // Layout
 import Navbar  from "./components/layout/Navbar";
 import Footer  from "./components/layout/Footer";
-
+ 
 // Public pages
 import Home     from "./pages/Home";
 import Gallery  from "./pages/Gallery";
@@ -16,10 +16,10 @@ import Login    from "./pages/Login";
 import Register from "./pages/Register";
 import OTPLogin from "./pages/OTPLogin";
 import Chatbot from "./components/chatbot/Chatbot";
-
+ 
 // User
 import UserDashboard from "./pages/UserDashboard";
-
+ 
 // Admin
 import AdminLayout       from "./pages/admin/AdminLayout";
 import AdminHome         from "./pages/admin/AdminHome";
@@ -36,9 +36,9 @@ import ManageTestimonials from "./pages/admin/ManageTestimonials";
 import WhatsAppButton from "./pages/WhatsAppButton";
 import TrackBooking from "./pages/TrackBooking";
 import PaymentPage from "./pages/PaymentPage";
-
-
-
+ 
+ 
+ 
 const PublicLayout = ({ children }) => (
   <>
     {/* Header stays in normal document flow */}
@@ -46,17 +46,17 @@ const PublicLayout = ({ children }) => (
       <Navbar />
       <AnnouncementBanner />
     </header>
-
+ 
     {/* Page content starts after the complete header */}
     <main className="relative z-0">
       {children}
     </main>
-
+ 
     <Footer />
   </>
 );
-
-
+ 
+ 
 export default function App() {
   const location = useLocation();
   const isAdminPage = location.pathname.startsWith("/admin");
@@ -74,12 +74,12 @@ export default function App() {
         <Route path="/otp-login" element={<OTPLogin />} />
         <Route path="/login"    element={<Login />} />
         <Route path="/register" element={<Register />} />
-
+ 
         {/* User protected */}
         <Route element={<ProtectedRoute />}>
           <Route path="/dashboard" element={<PublicLayout><UserDashboard /></PublicLayout>} />
         </Route>
-
+ 
         {/* Admin protected */}
         <Route element={<AdminRoute />}>
           <Route path="/admin" element={<AdminLayout />}>
@@ -88,23 +88,27 @@ export default function App() {
             <Route path="bookings/:bookingId" element={<BookingDetails />} />
               {/* Walk-in Booking */}
             <Route path="walk-in-booking"     element={<WalkInBooking />} />
-            <Route path="gallery"         element={<ManageGallery />} />
-            <Route path="content"         element={<ManageContent />} />
-            <Route path="packages"        element={<ManagePackages />} />
-            <Route path="users"           element={<ManageUsers />} />
-            <Route path="testimonials"    element={<ManageTestimonials />} />
-            <Route path="announcements" element={<ManageAnnouncements />} />
+ 
+            {/* Super Admin only — home page, gallery, packages, users */}
+            <Route element={<SuperAdminRoute />}>
+              <Route path="gallery"       element={<ManageGallery />} />
+              <Route path="packages"      element={<ManagePackages />} />
+              <Route path="users"         element={<ManageUsers />} />
+              <Route path="content"       element={<ManageContent />} />
+              <Route path="testimonials"  element={<ManageTestimonials />} />
+              <Route path="announcements" element={<ManageAnnouncements />} />
+            </Route>
           </Route>
         </Route>
             </Routes>
-
+ 
       {!isAdminPage && (
         <>
           <WhatsAppButton />
           <Chatbot />
         </>
       )}
-
+ 
     </AuthProvider>
     
   );

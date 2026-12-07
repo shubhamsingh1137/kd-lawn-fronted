@@ -3,6 +3,7 @@ import { useQuery } from "react-query";
 import Swal from "sweetalert2";
 import { FaTrash } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
 import {
   FaCalendarCheck,
   FaUsers,
@@ -197,6 +198,7 @@ function StatusCard({ title, count, subtitle, color, icon }) {
 
 export default function AdminHome() {
   const navigate = useNavigate();
+  const { isSuperAdmin } = useAuth();
 
   // Booking statistics
   const {
@@ -217,7 +219,8 @@ export default function AdminHome() {
   } = useQuery("userCount", () =>
     api
       .get("/users/admin/all?limit=1")
-      .then((response) => response.data)
+      .then((response) => response.data),
+    { enabled: isSuperAdmin }
   );
 
   // Gallery
@@ -227,7 +230,8 @@ export default function AdminHome() {
   } = useQuery("galleryCount", () =>
     api
       .get("/gallery/admin/all")
-      .then((response) => response.data)
+      .then((response) => response.data),
+    { enabled: isSuperAdmin }
   );
 
   // Packages
@@ -237,7 +241,8 @@ export default function AdminHome() {
   } = useQuery("pkgCount", () =>
     api
       .get("/packages/admin/all")
-      .then((response) => response.data)
+      .then((response) => response.data),
+    { enabled: isSuperAdmin }
   );
 
   // Booking list
@@ -1154,27 +1159,32 @@ const handleDeleteCancelledBooking = async (booking) => {
               View All Bookings
             </button>
 
-            <button
-              type="button"
-              onClick={() => navigate("/admin/users")}
-              className="flex items-center justify-center gap-3 rounded-xl bg-rose-50 px-4 py-4 font-bold text-rose-700 ring-1 ring-rose-100 transition hover:bg-rose-100"
-            >
-              <FaUserFriends className="text-lg" />
-              Manage Customers
-            </button>
+            {isSuperAdmin && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => navigate("/admin/users")}
+                  className="flex items-center justify-center gap-3 rounded-xl bg-rose-50 px-4 py-4 font-bold text-rose-700 ring-1 ring-rose-100 transition hover:bg-rose-100"
+                >
+                  <FaUserFriends className="text-lg" />
+                  Manage Customers
+                </button>
 
-            <button
-              type="button"
-              onClick={() => navigate("/admin/gallery")}
-              className="flex items-center justify-center gap-3 rounded-xl bg-violet-50 px-4 py-4 font-bold text-violet-700 ring-1 ring-violet-100 transition hover:bg-violet-100"
-            >
-              <FaImages className="text-lg" />
-              Manage Gallery
-            </button>
+                <button
+                  type="button"
+                  onClick={() => navigate("/admin/gallery")}
+                  className="flex items-center justify-center gap-3 rounded-xl bg-violet-50 px-4 py-4 font-bold text-violet-700 ring-1 ring-violet-100 transition hover:bg-violet-100"
+                >
+                  <FaImages className="text-lg" />
+                  Manage Gallery
+                </button>
+              </>
+            )}
           </div>
         </Panel>
 
         {/* Other Overview Cards */}
+        {isSuperAdmin && (
         <section className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <StatCard
             label="Total Customers"
@@ -1209,6 +1219,7 @@ const handleDeleteCancelledBooking = async (booking) => {
             note="Available package records"
           />
         </section>
+        )}
 
         <p className="text-xs leading-relaxed text-slate-400">
           Dashboard figures are based on the records returned by your

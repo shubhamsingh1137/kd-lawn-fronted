@@ -708,8 +708,14 @@ const handleVerifyOTP = async (e) => {
 
         {/* QR Payment Modal */}
         {qrPaymentModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-4">
-            <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6 max-h-[90vh] overflow-y-auto">
+  <div
+    className="fixed inset-0 z-[9999] flex items-start sm:items-center justify-center bg-black/50 px-4 py-6 overflow-y-auto"
+    onClick={() => setQrPaymentModal(null)}
+  >
+    <div
+      className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6 max-h-[90vh] overflow-y-auto"
+      onClick={(e) => e.stopPropagation()}
+    >
 
               <div className="flex justify-between items-center mb-5">
                 <h2 className="text-xl font-bold text-gray-800">
@@ -747,13 +753,13 @@ const handleVerifyOTP = async (e) => {
               </div>
 
               {/* QR IMAGE */}
-              <div className="flex justify-center mb-5">
-                <img
-                  src="/images/payment-qr.png"
-                  alt="Payment QR"
-                  className="w-56 h-56 object-contain border rounded-xl"
-                />
-              </div>
+<div className="mb-5 w-full">
+  <img
+    src="/images/qr.jpeg"
+    alt="KD Utsav Lawn Payment QR"
+    className="w-full h-auto object-contain border rounded-xl bg-white"
+  />
+</div>
 
               <form
                 onSubmit={async (e) => {

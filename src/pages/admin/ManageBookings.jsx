@@ -315,6 +315,9 @@ const handleExportExcel = async () => {
         "Event Date": booking.eventDate
           ? new Date(booking.eventDate).toLocaleDateString("en-IN")
           : "",
+        "Booked On": booking.createdAt
+        ? new Date(booking.createdAt).toLocaleString("en-IN")
+        : "",
         "Guest Count": booking.guestCount ?? "",
         "Package": booking.package?.name || "",
         "Original Amount": originalAmount,
@@ -485,7 +488,8 @@ const handleExportExcel = async () => {
                   {[
                     "Name",
                     "Event",
-                    "Date",
+                    "Event Date",
+                    "Booked On",
                     "Package",
                     "Paid Amount",
                     "Remaining Amount",
@@ -579,6 +583,23 @@ className={[
   <span className={cancelledTextClass}>
     {new Date(booking.eventDate).toLocaleDateString("en-IN")}
   </span>
+</td>
+{/* BOOKED ON */}
+<td className="px-4 py-3 text-gray-600 whitespace-nowrap">
+  <span className={cancelledTextClass}>
+    {booking.createdAt
+      ? new Date(booking.createdAt).toLocaleDateString("en-IN")
+      : "-"}
+  </span>
+
+  {booking.createdAt && (
+    <div className="text-xs text-gray-400">
+      {new Date(booking.createdAt).toLocaleTimeString("en-IN", {
+        hour: "2-digit",
+        minute: "2-digit",
+      })}
+    </div>
+  )}
 </td>
                       {/* PACKAGE */}
 <td className="px-4 py-3 min-w-[180px]">

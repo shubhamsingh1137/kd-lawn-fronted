@@ -83,10 +83,21 @@ export default function OTPLogin() {
         throw new Error("Authentication token or user was not returned");
       }
 
-      loginWithToken(data.token, data.user);
+      
+loginWithToken(data.token, data.user);
 
-      toast.success(`Welcome, ${data.user.name || "Customer"}!`);
-      navigate(redirectTo, { replace: true });
+const userRole = String(data.user.role || "")
+  .trim()
+  .toLowerCase();
+
+toast.success(`Welcome, ${data.user.name || "Customer"}!`);
+
+if (userRole === "superadmin" || userRole === "admin") {
+  navigate("/admin", { replace: true });
+} else {
+  navigate(redirectTo, { replace: true });
+}
+
     } catch (err) {
       toast.error(
         err.response?.data?.message || "OTP verification failed"

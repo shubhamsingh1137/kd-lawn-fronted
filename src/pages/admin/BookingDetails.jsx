@@ -724,19 +724,9 @@ const handleRejectQRPayment = async (paymentId) => {
 
 
             {/* Created Date */}
-            <div>
-              <p className="text-xs text-gray-400 uppercase tracking-wide">
+           <p className="text-xs text-gray-400 uppercase tracking-wide">
                 Booking Created
               </p>
-
-              <p className="font-semibold text-gray-800 mt-1">
-                {booking.createdAt
-                  ? new Date(
-                      booking.createdAt
-                    ).toLocaleDateString("en-IN")
-                  : "-"}
-              </p>
-            </div>
 
 
             {/* Admin Note */}
